@@ -4,13 +4,13 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.cfg.Configuration;
 import third2.entity.Department;
 import third2.entity.Employee;
 
-public class Test1 {
+import java.math.BigDecimal;
+import java.util.List;
+
+public class TestData {
     public static void main(String[] args) {
 
         SessionFactory factory = new Configuration() // фабрика по производству сессий
@@ -20,20 +20,20 @@ public class Test1 {
                 .buildSessionFactory();
 
         try (Session session = factory.getCurrentSession()) {
-
+            /*
             session.beginTransaction();
-         /*   Department department = new Department("One");
-            Employee employee = new Employee("1", "1", BigDecimal.valueOf(100));
+            Department department = new Department(1L, "Dep1");
+            Employee employee = new Employee("First");
             employee.setDepartment(department);
+            session.persist(department);
             session.persist(employee);
+            session.getTransaction().commit();
+            */
+            session.beginTransaction();
+            Employee employee = session.find(Employee.class, 1);
+        //    System.out.println(employee.getName());
 
-            List<Employee> employees =  session.createQuery("from Employee where name = :name", Employee.class)
-                    .setParameter("name", "1")
-                    .list();
-*/
-            Department department = session.find(Department.class, 2);
-
-            System.out.println(department);
+            System.out.println(employee.getDepartment().getName());
 
             session.getTransaction().commit();
 
